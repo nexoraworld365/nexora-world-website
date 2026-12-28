@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Search | Nexora World</title>
+  <meta name="description" content="Explore practical AI tools, digital resources and step-by-step technology guides with Nexora World.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="search.css">
+  <script defer src="search-data.js"></script>
+  <script defer src="search.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Nexora World home">
+      <img src="assets/logo.svg" alt="Nexora World logo">
+      <span>Nexora <b>World</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="business.html">Business</a>
+      <a class="active" href="search.html">Smart Search</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">YOUR DIGITAL RESEARCH DESK</p>
+      <h1>Find useful answers.<br><span>Discover better tools.</span></h1>
+      <p class="intro">Search our growing library of AI tools, technology explainers and practical guides. Results include useful context—not just a list of links.</p>
+      <form id="search-form" role="search">
+        <label class="sr-only" for="search-input">Search Nexora World</label>
+        <input id="search-input" type="search" placeholder="Try “ChatGPT”, “free AI tools” or “create a website”" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="quick-search" aria-label="Popular searches">
+        <span>Popular:</span>
+        <button type="button" data-query="ChatGPT">ChatGPT</button>
+        <button type="button" data-query="free AI tools">Free AI tools</button>
+        <button type="button" data-query="create a website">Create a website</button>
+      </div>
+      <p class="notice">Search currently covers Nexora World’s own reviewed library. It does not search the entire live internet or generate unlimited AI answers.</p>
+    </section>
+
+    <section class="content-grid">
+      <aside class="filters" aria-label="Search categories">
+        <h2>Explore by topic</h2>
+        <button class="filter active" data-filter="all">All resources</button>
+        <button class="filter" data-filter="ai">AI tools</button>
+        <button class="filter" data-filter="guide">Guides</button>
+        <button class="filter" data-filter="business">Digital business</button>
+      </aside>
+      <section class="results-area" aria-live="polite">
+        <div class="results-head">
+          <div><p class="eyebrow">NEXORA LIBRARY</p><h2 id="results-title">Popular resources</h2></div>
+          <span id="result-count" class="count"></span>
+        </div>
+        <div id="results" class="results"></div>
+        <div id="empty-state" class="empty" hidden>
+          <h3>No exact match found</h3>
+          <p>Try a shorter phrase, a related term, or browse one of the topic categories.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Nexora World</strong><p>Independent digital resource directory. Always verify important details on official websites.</p></div>
+    <div class="footer-links"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Affiliate disclosure</a></div>
+    <small>© <span id="year"></span> Nexora World. Information may change; check official sources.</small>
+  </footer>
+</body>
+</html>
