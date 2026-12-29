@@ -7,26 +7,59 @@
   <meta name="theme-color" content="#101c2d">
   <meta property="og:title" content="Nexora World"><meta property="og:description" content="Explore useful tools, clear guides and global opportunities.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-upgrade.css">
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>NEXORA<span class="brand-light">WORLD</span></span></a>
-<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
-<nav class="nav" id="primary-navigation"><a class="active" href="index.html">Home</a><a href="resources.html">Resources</a><a href="business.html">Business</a><a href="about.html">About</a><a class="nav-cta" href="partner.html">Partner with us ↗</a></nav></header>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>NEXORA<span class="brand-light">WORLD</span></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+  <nav class="nav" id="primary-navigation">
+    <a class="active" href="index.html">Home</a><a href="resources.html">Resources</a><a href="search.html">Smart Search</a><a href="business.html">Business</a><a href="about.html">About</a><a class="nav-cta" href="partner.html">Partner with us ↗</a>
+  </nav>
+</header>
 <main>
-<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> INDEPENDENT DIGITAL RESOURCE</div>
-<h1>Make your next<br><em>smart move.</em></h1><p class="hero-lead">Practical AI tools, clear digital guides and business ideas to help people and small teams move forward — wherever they are in the world.</p>
-<div class="hero-actions"><a class="button button-primary" href="resources.html">Explore resources <span>→</span></a><a class="text-link" href="business.html">Explore business ideas ↗</a></div>
-<div class="hero-proof"><span>✦ Practical guides</span><span>✦ Global perspective</span><span>✦ Beginner friendly</span></div></div>
-<div class="hero-art" aria-label="Abstract illustration of a connected global network"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe"><div class="globe-grid"></div><span class="globe-mark">N</span></div><div class="float-card card-a"><small>DISCOVER</small><b>Useful AI tools</b><span>✦ Curated resources</span></div><div class="float-card card-b"><small>BUILD</small><b>Digital skills</b><span>↗ Learn by doing</span></div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div></section>
-<section class="ticker"><div class="ticker-inner"><span>AI & TECHNOLOGY</span><i>✦</i><span>DIGITAL SKILLS</span><i>✦</i><span>BUSINESS IDEAS</span><i>✦</i><span>GLOBAL OPPORTUNITIES</span><i>✦</i><span>AI & TECHNOLOGY</span></div></section>
-<section class="section wrap"><div class="section-head"><div><div class="eyebrow">EXPLORE NEXORA</div><h2>Good ideas. <em>Clear direction.</em></h2></div><p>Start with what you need today. Build knowledge that can help tomorrow.</p></div>
-<div class="feature-grid"><a class="feature-card feature-dark" href="resources.html#ai"><div class="feature-icon">✳</div><span class="card-kicker">01 / AI & TECHNOLOGY</span><h3>Find tools that<br>make work easier.</h3><p>Explore AI tools, understand what they do and learn how to use them responsibly.</p><span class="card-arrow">Explore tools ↗</span><div class="card-watermark">AI</div></a>
-<a class="feature-card feature-blue" href="resources.html#guides"><div class="feature-icon">⌘</div><span class="card-kicker">02 / PRACTICAL GUIDES</span><h3>Learn useful<br>digital skills.</h3><p>Simple explainers for websites, content, productivity and online work.</p><span class="card-arrow">Read guides ↗</span><div class="card-watermark">GO</div></a>
-<a class="feature-card feature-cream" href="business.html"><div class="feature-icon">↗</div><span class="card-kicker">03 / BUSINESS</span><h3>Turn ideas into<br>real progress.</h3><p>Explore business models, startup basics and ways to work with clients.</p><span class="card-arrow">Explore ideas ↗</span><div class="card-watermark">∞</div></a></div></section>
-<section class="statement"><div class="wrap statement-inner"><div class="eyebrow">OUR POINT OF VIEW</div><h2>Technology should open doors,<br><em>not make things harder.</em></h2><p>We make complex topics easier to understand, so more people can take part in the digital world.</p></div></section>
-<section class="section wrap"><div class="section-head"><div><div class="eyebrow">FOR PEOPLE & ORGANISATIONS</div><h2>Let’s create <em>useful things.</em></h2></div><p>Have a tool, service or idea that could help our readers? We’re open to thoughtful collaborations.</p></div>
-<div class="partner-strip"><div><div class="partner-symbol">N<span>↗</span></div></div><div><h3>Reach a curious, global audience.</h3><p>We welcome relevant partnerships, expert contributions and useful product introductions. Every proposal is reviewed for relevance and transparency.</p></div><a class="button button-outline" href="partner.html">Partner with Nexora ↗</a></div></section>
-<section class="newsletter"><div class="wrap newsletter-inner"><div><div class="eyebrow">STAY IN THE LOOP</div><h2>Useful ideas, <em>occasionally.</em></h2><p>Our newsletter is planned for a future update. No signup or data collection is active yet.</p></div><span class="newsletter-note">NO SPAM. JUST USEFULNESS.</span></div></section>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> INDEPENDENT DIGITAL RESOURCE</div>
+      <h1>Make your next<br><em>smart move.</em></h1>
+      <p class="hero-lead">Practical AI tools, clear digital guides and business ideas to help people and small teams move forward — wherever they are in the world.</p>
+      <form class="home-search" id="home-search-form" action="search.html" method="get" role="search">
+        <label class="sr-only" for="home-search-input">Search Nexora World</label>
+        <input id="home-search-input" name="q" type="search" placeholder="Search AI tools, guides and digital ideas..." autocomplete="off">
+        <button type="submit">Smart Search <span>→</span></button>
+      </form>
+      <div class="hero-actions"><a class="button button-primary" href="resources.html">Explore resources <span>→</span></a><a class="text-link" href="business.html">Explore business ideas ↗</a></div>
+      <div class="hero-proof"><span>✦ Practical guides</span><span>✦ Global perspective</span><span>✦ Beginner friendly</span></div>
+    </div>
+    <div class="hero-art" aria-label="Abstract illustration of a connected global network">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="globe"><div class="globe-grid"></div><span class="globe-mark">N</span></div>
+      <div class="float-card card-a"><small>DISCOVER</small><b>Useful AI tools</b><span>✦ Curated resources</span></div>
+      <div class="float-card card-b"><small>BUILD</small><b>Digital skills</b><span>↗ Learn by doing</span></div>
+      <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+    </div>
+  </section>
+  <section class="ticker"><div class="ticker-inner"><span>AI & TECHNOLOGY</span><i>✦</i><span>DIGITAL SKILLS</span><i>✦</i><span>BUSINESS IDEAS</span><i>✦</i><span>GLOBAL OPPORTUNITIES</span><i>✦</i><span>AI & TECHNOLOGY</span></div></section>
+  <section class="section wrap">
+    <div class="section-head"><div><div class="eyebrow">EXPLORE NEXORA</div><h2>Good ideas. <em>Clear direction.</em></h2></div><p>Start with what you need today. Build knowledge that can help tomorrow.</p></div>
+    <div class="feature-grid">
+      <a class="feature-card feature-dark" href="resources.html#ai"><div class="feature-icon">✳</div><span class="card-kicker">01 / AI & TECHNOLOGY</span><h3>Find tools that<br>make work easier.</h3><p>Explore AI tools, understand what they do and learn how to use them responsibly.</p><span class="card-arrow">Explore tools ↗</span><div class="card-watermark">AI</div></a>
+      <a class="feature-card feature-blue" href="resources.html#guides"><div class="feature-icon">⌘</div><span class="card-kicker">02 / PRACTICAL GUIDES</span><h3>Learn useful<br>digital skills.</h3><p>Simple explainers for websites, content, productivity and online work.</p><span class="card-arrow">Read guides ↗</span><div class="card-watermark">GO</div></a>
+      <a class="feature-card feature-cream" href="business.html"><div class="feature-icon">↗</div><span class="card-kicker">03 / BUSINESS</span><h3>Turn ideas into<br>real progress.</h3><p>Explore business models, startup basics and ways to work with clients.</p><span class="card-arrow">Explore ideas ↗</span><div class="card-watermark">∞</div></a>
+    </div>
+  </section>
+  <section class="search-promo">
+    <div class="wrap search-promo-inner">
+      <div><div class="eyebrow">NEXORA SMART SEARCH</div><h2>One search. <em>Useful direction.</em></h2><p>Explore our growing library of AI tools, practical guides and digital business explainers—all in one place.</p></div>
+      <a class="button button-primary" href="search.html">Open Smart Search ↗</a>
+    </div>
+  </section>
+  <section class="statement"><div class="wrap statement-inner"><div class="eyebrow">OUR POINT OF VIEW</div><h2>Technology should open doors,<br><em>not make things harder.</em></h2><p>We make complex topics easier to understand, so more people can take part in the digital world.</p></div></section>
+  <section class="section wrap"><div class="section-head"><div><div class="eyebrow">FOR PEOPLE & ORGANISATIONS</div><h2>Let’s create <em>useful things.</em></h2></div><p>Have a tool, service or idea that could help our readers? We’re open to thoughtful collaborations.</p></div>
+    <div class="partner-strip"><div><div class="partner-symbol">N<span>↗</span></div></div><div><h3>Reach a curious, global audience.</h3><p>We welcome relevant partnerships, expert contributions and useful product introductions. Every proposal is reviewed for relevance and transparency.</p></div><a class="button button-outline" href="partner.html">Partner with Nexora ↗</a></div>
+  </section>
+  <section class="newsletter"><div class="wrap newsletter-inner"><div><div class="eyebrow">STAY IN THE LOOP</div><h2>Useful ideas, <em>occasionally.</em></h2><p>Our newsletter is planned for a future update. No signup or data collection is active yet.</p></div><span class="newsletter-note">NO SPAM. JUST USEFULNESS.</span></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-top"><a class="brand brand-footer" href="index.html"><img src="assets/logo.svg" alt=""><span>NEXORA<span class="brand-light">WORLD</span></span></a><p>Ideas, tools and opportunities for a smarter world.</p><div class="footer-links"><a href="resources.html">Resources</a><a href="business.html">Business</a><a href="partner.html">Partner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Disclosure</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Nexora World. Independent educational resource.</span><span>Built to be useful. Designed for everyone.</span></div></footer>
-<script src="script.js"></script></body></html>
+<footer class="footer"><div class="wrap footer-top"><a class="brand brand-footer" href="index.html"><img src="assets/logo.svg" alt=""><span>NEXORA<span class="brand-light">WORLD</span></span></a><p>Ideas, tools and opportunities for a smarter world.</p><div class="footer-links"><a href="resources.html">Resources</a><a href="search.html">Smart Search</a><a href="business.html">Business</a><a href="partner.html">Partner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Disclosure</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Nexora World. Independent educational resource.</span><span>Built to be useful. Designed for everyone.</span></div></footer>
+<script src="script.js"></script>
+</body></html>

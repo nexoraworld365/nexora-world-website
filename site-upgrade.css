@@ -1,0 +1,20 @@
+.home-search{display:flex;gap:8px;max-width:590px;margin:24px 0 8px;padding:6px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;box-shadow:0 12px 35px #263a5812}
+.home-search input{flex:1;min-width:0;border:0;outline:0;padding:12px 13px;font:14px 'DM Sans',Arial,sans-serif;color:#182333}
+.home-search button{border:0;border-radius:8px;padding:0 17px;background:#101c2d;color:#fff;font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.home-search button:hover{background:#5b7cff}
+.search-promo{padding:58px 0;background:#e8edf5}
+.search-promo-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.search-promo h2{font:800 clamp(28px,4vw,42px)/1.15 Manrope,sans-serif;letter-spacing:-1.5px;color:#101c2d;margin:0 0 10px}
+.search-promo h2 em{font-style:normal;color:#5b7cff}
+.search-promo p{max-width:580px;color:#687487;font-size:14px;margin:0}
+.resource-search-promo{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#e8edf5;border:1px solid #dce3ed;border-radius:16px;padding:22px 25px;margin:30px 0 35px}
+.resource-search-promo b{font:700 17px Manrope,sans-serif;color:#101c2d}
+.resource-search-promo p{margin:4px 0 0;color:#687487;font-size:13px}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filter-chip{border:1px solid #dce2eb;background:#fff;color:#536174;border-radius:99px;padding:9px 14px;font:600 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.filter-chip.active{background:#101c2d;color:#fff;border-color:#101c2d}
+.result-count{color:#687487;font-size:12px}
+.resource-card[hidden]{display:none!important}
+.empty-state{padding:20px;background:#fff;border:1px dashed #cbd4e0;border-radius:12px;color:#687487}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.home-search{flex-direction:column}.home-search button{padding:13px}.search-promo-inner,.resource-search-promo{align-items:flex-start;flex-direction:column}.search-promo{padding:42px 0}.resource-search-promo{padding:18px}.hero{gap:20px}}
