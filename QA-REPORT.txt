@@ -1,0 +1,37 @@
+NEXORA WORLD — FOURTH REVIEW QA REPORT
+=====================================
+Package: nexora-world-final-reviewed.zip
+
+ADDITIONAL ISSUES FOUND AND FIXED
+- Added a prominent Search Nexora action to the homepage hero while retaining Search in the global navigation and footer.
+- Replaced generic/duplicated topic descriptions, workflows, FAQs and safety notes in 12 knowledge records: HTML, CSS, JavaScript, website security, SEO, accessibility, DNS/hosting, digital products, market research, content creation, online skills and copyright.
+- Made primary navigation labels, IDs, toggle controls and current-page indicators consistent across all 16 pages.
+- Consolidated the remaining targeted CSS refinements under one section while preserving required responsive overrides.
+- Removed a decorative play symbol from the homepage video status panel so visitors are not misled into thinking an MP4 is already available.
+
+PACKAGE CONTENT
+- 16 HTML pages
+- 26 knowledge records
+- 3 PDF eBooks
+- 6 SVG assets
+- Shared CSS and JavaScript, sitemap, robots and upload instructions
+
+VALIDATION
+- ZIP CRC/integrity test passed.
+- All 16 HTML pages parsed; each has one H1, a main landmark, a labelled navigation region, and a navigation toggle connected to its menu.
+- All local page links, local assets, section fragments and image alt attributes checked.
+- All 26 data records parsed; IDs are unique; topic-specific fields checked.
+- JavaScript syntax checks passed.
+- SVG XML and sitemap XML parsed.
+- All three PDFs open and contain extracted text (10, 23 and 16 pages respectively).
+- Homepage Search Nexora button points to search.html.
+- All 26 topic shortcuts from the Knowledge Centre return at least one local search result.
+
+NOT CLAIMED / STILL REQUIRES REAL-WORLD TESTING
+- No real Android or desktop browser screenshot/visual test was performed in this environment.
+- External links were not all independently checked for current availability.
+- Search covers Nexora's local knowledge records; wider-web links open external search engines. No live results are fetched or summarised inside this static site.
+- No rendered AI-presenter MP4 or per-tool videos are included; the video script/storyboard remains a brief.
+- SVG illustrations are included; a full photographic asset set is not.
+- No verified business email, working contact form, payment system, user accounts, database, newsletter, reviews, ratings or active affiliate links are included.
+- GitHub Pages is static hosting. Review its terms before using it for commerce or SaaS.

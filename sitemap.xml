@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nexoraworld365.github.io/nexora-world-website/</loc></url>
-  <url><loc>https://nexoraworld365.github.io/nexora-world-website/search.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/index.html</loc></url>
   <url><loc>https://nexoraworld365.github.io/nexora-world-website/resources.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/search.html</loc></url>
   <url><loc>https://nexoraworld365.github.io/nexora-world-website/business.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/ebooks.html</loc></url>
   <url><loc>https://nexoraworld365.github.io/nexora-world-website/about.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/partner.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/contact.html</loc></url>
   <url><loc>https://nexoraworld365.github.io/nexora-world-website/privacy.html</loc></url>
   <url><loc>https://nexoraworld365.github.io/nexora-world-website/disclosure.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/terms.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/editorial-policy.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/guide-ai.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/guide-website.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/guide-online-work.html</loc></url>
+  <url><loc>https://nexoraworld365.github.io/nexora-world-website/promo-video-script.html</loc></url>
 </urlset>

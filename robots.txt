@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://nexoraworld365.github.io/nexora-world-website/sitemap.xml
