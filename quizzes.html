@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Nexora World free and premium quizzes. Test your knowledge of AI, digital business, websites and online opportunities.">
+<meta name="theme-color" content="#101a35">
+<title>Quiz Center | Nexora World</title>
+<style>
+:root{
+  --navy:#101a35;
+  --blue:#2563eb;
+  --cyan:#38bdf8;
+  --ink:#172033;
+  --muted:#64748b;
+  --bg:#f4f7fc;
+  --white:#fff;
+  --line:#e2e8f0;
+  --green:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.3px}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav a{color:#e2e8f0}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#101a35,#173d79);color:white;padding:65px 7%;text-align:center}
+.hero .tag{display:inline-block;border:1px solid #75baff;border-radius:30px;padding:5px 14px;font-size:12px;letter-spacing:1px}
+.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.15;margin:18px 0}
+.hero p{max-width:720px;margin:0 auto;color:#dbeafe;font-size:17px}
+.actions{margin-top:25px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--blue);color:white;font-weight:700;border:0;cursor:pointer;font-size:14px}
+.btn.light{background:white;color:var(--navy)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.container{width:min(1100px,90%);margin:auto}
+.intro{text-align:center;padding:48px 0 22px}
+.intro h2{font-size:29px;margin:0 0 8px}
+.intro p{color:var(--muted);max-width:700px;margin:auto}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 48px}
+.feature{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;text-align:center}
+.feature .symbol{font-size:28px}
+.feature h3{margin:8px 0 4px;font-size:17px}
+.feature p{margin:0;color:var(--muted);font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:35px 0 17px}
+.section-head h2{margin:0;font-size:27px}
+.pill{background:#dcfce7;color:#166534;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700}
+.quiz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quiz-card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 20px #0f172a08}
+.quiz-card .emoji{font-size:30px}
+.quiz-card h3{margin:10px 0 5px;font-size:19px}
+.quiz-card p{color:var(--muted);font-size:14px;margin:0 0 15px}
+.meta{font-size:12px;color:#475569;margin-bottom:16px}
+.quiz-card .btn{margin-top:auto}
+.premium{background:linear-gradient(135deg,#172554,#253e77);color:white;border-color:#334f87}
+.premium p,.premium .meta{color:#dbeafe}
+.premium .pill{background:#fef3c7;color:#92400e}
+.premium .btn{background:#fbbf24;color:#172033}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;padding:17px 20px;border-radius:10px;margin:25px 0;color:#1e3a8a;font-size:14px}
+.quiz-area{display:none;background:white;border:1px solid var(--line);border-radius:15px;padding:25px;margin:35px 0;box-shadow:0 8px 30px #0f172a0c}
+.quiz-area h2{margin-top:0}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.question{font-size:19px;font-weight:700;margin:18px 0}
+.answers{display:grid;gap:10px}
+.answer{padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:9px;background:#f8fafc;cursor:pointer;font-size:15px;color:var(--ink)}
+.answer:hover{border-color:var(--blue);background:#eff6ff}
+.answer:disabled{cursor:default}
+.answer.correct{border-color:#16a34a;background:#dcfce7}
+.answer.wrong{border-color:#dc2626;background:#fee2e2}
+.feedback{margin:14px 0;padding:12px;border-radius:8px;background:#f1f5f9;font-size:14px}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.result{text-align:center;padding:15px}
+.result strong{font-size:34px;color:var(--blue)}
+footer{background:var(--navy);color:#cbd5e1;margin-top:55px;padding:32px 6%;text-align:center}
+footer a{color:white;margin:0 8px;font-size:13px}
+footer p{font-size:13px}
+@media(max-width:760px){
+ .features,.quiz-grid{grid-template-columns:1fr 1fr}
+ nav{gap:12px}
+}
+@media(max-width:480px){
+ .features,.quiz-grid{grid-template-columns:1fr}
+ .hero{padding:48px 6%}
+ .quiz-area{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a class="brand" href="index.html">NEXORA <span>WORLD</span></a>
+ <nav aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="business.html">Business</a>
+  <a href="ebooks.html">eBooks</a>
+  <a href="resources.html">Resources</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <span class="tag">LEARN • PRACTISE • GROW</span>
+ <h1>Welcome to the Quiz Center</h1>
+ <p>Build your knowledge, challenge your thinking and discover how much you know about artificial intelligence, digital business and the online world.</p>
+ <div class="actions">
+  <a class="btn light" href="#free-quizzes">Explore Free Quizzes</a>
+  <a class="btn" href="#premium-quizzes">Explore Premium</a>
+ </div>
+</section>
+
+<div class="container">
+ <section class="intro">
+  <h2>Knowledge That Moves You Forward</h2>
+  <p>Learn through carefully organised questions, instant feedback and clear explanations. Start with free practice and explore the planned premium learning collection.</p>
+ </section>
+
+ <section class="features" aria-label="Quiz benefits">
+  <article class="feature">
+   <div class="symbol">🎯</div>
+   <h3>Test Your Knowledge</h3>
+   <p>Explore useful topics with focused questions.</p>
+  </article>
+  <article class="feature">
+   <div class="symbol">📘</div>
+   <h3>Learn from Answers</h3>
+   <p>Understand the reasons behind correct answers.</p>
+  </article>
+  <article class="feature">
+   <div class="symbol">📈</div>
+   <h3>Track Your Progress</h3>
+   <p>See your score at the end of each quiz.</p>
+  </article>
+ </section>
+
+ <section id="free-quizzes">
+  <div class="section-head">
+   <h2>Free Quizzes</h2>
+   <span class="pill">100% FREE</span>
+  </div>
+  <p>Start learning today. These practice quizzes are available without payment or registration.</p>
+  <div class="quiz-grid">
+   <article class="quiz-card">
+    <div class="emoji">🤖</div>
+    <h3>AI Essentials</h3>
+    <p>Explore artificial intelligence, AI assistants, prompts and responsible use of AI tools.</p>
+    <div class="meta">5 Questions · Beginner</div>
+    <button class="btn" onclick="startQuiz('ai')">Start Free Quiz</button>
+   </article>
+   <article class="quiz-card">
+    <div class="emoji">💼</div>
+    <h3>Digital Business Basics</h3>
+    <p>Understand digital business models, customers, value and online business fundamentals.</p>
+    <div class="meta">5 Questions · Beginner</div>
+    <button class="btn" onclick="startQuiz('business')">Start Free Quiz</button>
+   </article>
+   <article class="quiz-card">
+    <div class="emoji">🌐</div>
+    <h3>Website Fundamentals</h3>
+    <p>Learn about websites, domains, hosting, web pages and basic website structure.</p>
+    <div class="meta">5 Questions · Beginner</div>
+    <button class="btn" onclick="startQuiz('website')">Start Free Quiz</button>
+   </article>
+  </div>
+ </section>
+
+ <section id="premium-quizzes">
+  <div class="section-head">
+   <h2>Premium Quiz Collection</h2>
+   <span class="pill" style="background:#fef3c7;color:#92400e">PLANNED</span>
+  </div>
+  <p>Advanced learning collections are planned for learners who want deeper practice and more challenging questions.</p>
+  <div class="quiz-grid">
+   <article class="quiz-card premium">
+    <div class="emoji">🚀</div>
+    <h3>Advanced AI Mastery</h3>
+    <p>Planned advanced practice covering AI workflows, productivity and evaluating AI outputs.</p>
+    <div class="meta">Planned · Advanced</div>
+    <span class="pill">Coming Soon</span>
+   </article>
+   <article class="quiz-card premium">
+    <div class="emoji">📊</div>
+    <h3>Business Strategy Challenge</h3>
+    <p>Planned practice in market research, business planning, customer value and strategy.</p>
+    <div class="meta">Planned · Advanced</div>
+    <span class="pill">Coming Soon</span>
+   </article>
+   <article class="quiz-card premium">
+    <div class="emoji">💻</div>
+    <h3>Professional Web Skills</h3>
+    <p>Planned advanced questions about web development, user experience and digital projects.</p>
+    <div class="meta">Planned · Advanced</div>
+    <span class="pill">Coming Soon</span>
+   </article>
+  </div>
+  <div class="notice">
+   <strong>Premium access information:</strong> Premium quizzes are not available for purchase yet. No payment is collected on this page. Access, pricing and membership options will be announced only when the service is fully ready.
+  </div>
+ </section>
+
+ <section class="quiz-area" id="quiz-area" aria-live="polite">
+  <h2 id="quiz-title">Practice Quiz</h2>
+  <div class="progress"><span id="progress-bar"></span></div>
+  <div id="question-count" class="meta"></div>
+  <div id="question-text" class="question"></div>
+  <div class="answers" id="answers"></div>
+  <div id="feedback" class="feedback" hidden></div>
+  <div class="quiz-controls">
+   <span id="score-live" class="meta">Score: 0</span>
+   <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+  </div>
+  <div id="result" class="result" hidden></div>
+ </section>
+
+ <div class="notice">
+  <strong>Learning note:</strong> Quiz scores are for personal practice and learning. They are not professional qualifications, certificates or guarantees of business success.
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="brand">NEXORA <span>WORLD</span></div>
+ <p>Connecting people, ideas and opportunities worldwide.</p>
+ <div>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="disclosure.html">Disclosure</a>
+ </div>
+ <p>© <span id="year"></span> Nexora World. All rights reserved.</p>
+</footer>
+
+<script>
+const quizData = {
+ ai: {
+  title:"AI Essentials",
+  questions:[
+   {q:"What does AI stand for?",o:["Automated Internet","Artificial Intelligence","Advanced Information","Applied Interface"],a:1,e:"AI stands for Artificial Intelligence: computer systems designed to perform tasks associated with human intelligence."},
+   {q:"What is a prompt in an AI tool?",o:["An instruction or request","A computer screen","A website address","A storage device"],a:0,e:"A prompt is the instruction or question given to an AI system to guide its response."},
+   {q:"Why should you verify important AI-generated information?",o:["AI always knows everything","AI cannot produce text","AI can sometimes make mistakes","Verification makes AI stop working"],a:2,e:"AI can generate inaccurate or outdated information, so important claims should be checked against reliable sources."},
+   {q:"Which is a responsible way to use AI?",o:["Share private passwords","Check important outputs","Trust every answer blindly","Copy everything without review"],a:1,e:"Reviewing AI outputs helps identify errors and supports responsible use."},
+   {q:"What is one common use of AI assistants?",o:["Helping draft and organise text","Replacing every human decision","Guaranteeing business profits","Removing the need to learn"],a:0,e:"AI assistants can help with writing, brainstorming, explanations and organising information."}
+  ]
+ },
+ business:{
+  title:"Digital Business Basics",
+  questions:[
+   {q:"What is a digital business?",o:["A business using digital technology","Only a physical shop","A business without customers","A personal diary"],a:0,e:"Digital businesses use online platforms and digital technology to provide products or services."},
+   {q:"What is a target audience?",o:["A website colour","The people a business aims to serve","A payment password","A computer part"],a:1,e:"A target audience is the group of people a product or service is designed to help."},
+   {q:"What is market research used for?",o:["Choosing random prices","Understanding customers and competitors","Deleting customer feedback","Avoiding business planning"],a:1,e:"Market research helps businesses understand demand, customers and competing offers."},
+   {q:"What does customer value mean?",o:["The benefit a customer receives","The number of website pages","The owner's username","The colour of a logo"],a:0,e:"Customer value refers to the benefits customers receive compared with the cost or effort involved."},
+   {q:"Why is trust important in online business?",o:["It removes all competition","It guarantees instant success","It helps customers feel confident","It makes information unnecessary"],a:2,e:"Clear information, honest policies and reliable service help build customer trust."}
+  ]
+ },
+ website:{
+  title:"Website Fundamentals",
+  questions:[
+   {q:"What is HTML mainly used for?",o:["Structuring web page content","Managing bank accounts","Editing photographs only","Sending physical parcels"],a:0,e:"HTML provides the structure and content of a web page."},
+   {q:"What is CSS mainly used for?",o:["Storing passwords","Styling and laying out web pages","Registering customers","Creating email accounts"],a:1,e:"CSS controls the presentation of web pages, including colours, spacing and layouts."},
+   {q:"What is a domain name?",o:["A website's human-readable address","A computer keyboard","A type of image","A programming error"],a:0,e:"A domain name is the readable address people use to access a website."},
+   {q:"What does web hosting provide?",o:["A physical business licence","Storage and server access for a website","A social media follower list","A logo design"],a:1,e:"Web hosting provides server resources that make website files accessible online."},
+   {q:"Why is mobile-friendly design important?",o:["It removes all website content","It helps pages work on smaller screens","It prevents visitors from reading","It replaces website security"],a:1,e:"Responsive design helps a website adapt to phones, tablets and desktop screens."}
+  ]
+ }
+};
+
+let currentQuiz=null;
+let currentIndex=0;
+let score=0;
+let answered=false;
+
+function startQuiz(id){
+ currentQuiz=quizData[id];
+ currentIndex=0;
+ score=0;
+ document.getElementById("quiz-area").style.display="block";
+ document.getElementById("quiz-area").scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("result").hidden=true;
+ document.getElementById("question-text").hidden=false;
+ document.getElementById("answers").hidden=false;
+ document.getElementById("feedback").hidden=true;
+ document.getElementById("next-btn").hidden=false;
+ document.getElementById("score-live").hidden=false;
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const item=currentQuiz.questions[currentIndex];
+ document.getElementById("quiz-title").textContent=currentQuiz.title;
+ document.getElementById("question-count").textContent="Question "+(currentIndex+1)+" of "+currentQuiz.questions.length;
+ document.getElementById("question-text").textContent=item.q;
+ document.getElementById("progress-bar").style.width=(currentIndex/currentQuiz.questions.length*100)+"%";
+ document.getElementById("score-live").textContent="Score: "+score;
+ document.getElementById("feedback").hidden=true;
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ item.o.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="answer";
+  button.textContent=String.fromCharCode(65+index)+". "+option;
+  button.addEventListener("click",()=>chooseAnswer(index,button));
+  box.appendChild(button);
+ });
+ const next=document.getElementById("next-btn");
+ next.disabled=true;
+ next.textContent=currentIndex===currentQuiz.questions.length-1?"See Results":"Next Question";
+}
+
+function chooseAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const item=currentQuiz.questions[currentIndex];
+ const buttons=document.querySelectorAll("#answers button");
+ buttons.forEach(b=>b.disabled=true);
+ if(index===item.a){
+  score++;
+  button.classList.add("correct");
+ }else{
+  button.classList.add("wrong");
+  buttons[item.a].classList.add("correct");
+ }
+ const feedback=document.getElementById("feedback");
+ feedback.textContent=(index===item.a?"Correct! ":"Not quite. ")+item.e;
+ feedback.hidden=false;
+ document.getElementById("score-live").textContent="Score: "+score;
+ document.getElementById("next-btn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ if(currentIndex<currentQuiz.questions.length-1){
+  currentIndex++;
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("progress-bar").style.width="100%";
+ document.getElementById("question-count").textContent="Quiz completed";
+ document.getElementById("question-text").hidden=true;
+ document.getElementById("answers").hidden=true;
+ document.getElementById("feedback").hidden=true;
+ document.getElementById("next-btn").hidden=true;
+ document.getElementById("score-live").hidden=true;
+ const result=document.getElementById("result");
+ const total=currentQuiz.questions.length;
+ const percent=Math.round(score/total*100);
+ let message="Keep practising. Every attempt is a chance to learn.";
+ if(percent===100)message="Excellent work! You answered every question correctly.";
+ else if(percent>=60)message="Good effort! Review the explanations and keep improving.";
+ result.innerHTML="<strong>"+score+" / "+total+"</strong><h3>"+percent+"% Score</h3><p>"+message+"</p><button class='btn' id='retry-btn' type='button'>Try Again</button>";
+ result.hidden=false;
+ document.getElementById("retry-btn").addEventListener("click",()=>startQuiz(Object.keys(quizData).find(k=>quizData[k]===currentQuiz)));
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
